@@ -104,12 +104,18 @@ retransmissão ou reentrega. Esses ensaios curtos verificam a coleta e o
 fluxo local. Comparações de desempenho exigem repetições com os mesmos
 parâmetros e condições de execução.
 
-## Pendências de integração
+## Validações complementares e próximas medições
 
-A saturação no limite global de 10.000 mensagens depende da implementação
-de Mariana. Uma medição direta da quantidade de pendências no broker
-depende de uma forma acordada de observá-las. Os CSVs atuais mostram
-as filas locais e as entregas esperadas ainda não observadas.
-O cenário de desconexão usa uma queda planejada do assinante. Ensaios
-controlados que exijam injeção de falha no broker, como suprimir o
-primeiro ACK de publicação, ficam pendentes dessa integração.
+A [validação complementar de 21/11](validacao_broker.md) repetiu os seis
+cenários com o broker atualizado. Também verificou a saturação em 10.000
+leituras por TCP e a perda controlada do primeiro ACK de publicação.
+`python -m broker.estado --banco dados/avaliacao.db` consulta as pendências
+persistidas no banco, enquanto os CSVs do avaliador registram filas dos
+clientes e entregas esperadas ainda não observadas.
+
+O cenário de desconexão do avaliador desliga temporariamente um assinante.
+A coleta do sensor durante uma queda do broker foi testada separadamente
+em [testes/test_sensor_agua.py](../testes/test_sensor_agua.py). Os CSVs
+históricos correspondem às versões executadas em 20 e 21/11. Para avaliar
+o desempenho da versão atual, repita os ensaios em condições comparáveis
+e registre a revisão e o ambiente de cada execução.

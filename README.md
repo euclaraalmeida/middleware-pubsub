@@ -95,12 +95,27 @@ python -m exemplos.painel_agua --cliente-id painel-agua-02
 Em outro terminal, inicie o sensor:
 
 ```powershell
-python -m exemplos.sensor_agua --cliente-id sensor-agua-01
+python -m exemplos.sensor_agua --cliente-id sensor-agua-01 --intervalo 1
 ```
 
 Os exemplos nao criam o topico automaticamente. Sem topico, as operacoes
 retornam `TOPICO_INEXISTENTE`. Sem inscritos, a publicacao e descartada com aviso.
 Use Ctrl+C para encerrar cada programa.
+
+### Demonstrar coleta durante uma queda do broker
+
+1. Prepare o tópico e deixe pelo menos um painel inscrito, seguindo os
+   passos acima. Inicie o sensor com `--intervalo 1`, em segundos.
+   Esse é também o intervalo padrão.
+2. Encerre somente o broker com `Ctrl+C`. Mantenha sensor e painel
+   abertos. Observe os avisos de falha de comunicação e os novos UUIDs
+   enfileirados no sensor. Ele tenta recuperar a conexão a cada cinco
+   segundos após uma falha e pausa a coleta se a fila RAM atingir 1.000
+   leituras.
+3. Reinicie o broker no mesmo endereço e com o mesmo arquivo de banco.
+   Veja o sensor voltar a confirmar as leituras na ordem de entrada.
+   O painel reconecta com o mesmo ID. Compare os UUIDs enfileirados
+   durante a queda com os UUIDs mostrados no painel.
 
 Os comandos para os seis cenários de carga e as métricas coletadas estão
 em [docs/avaliacao.md](docs/avaliacao.md).

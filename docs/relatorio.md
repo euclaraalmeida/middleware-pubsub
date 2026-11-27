@@ -25,10 +25,12 @@ As inscrições são persistentes e continuam cadastradas durante desconexões.
 Um novo inscrito não recebe publicações anteriores à sua inscrição.
 
 Ao produzir uma leitura, a biblioteca gera um UUID e a coloca na fila RAM do
-sensor, limitada inicialmente a 1.000 leituras. A tentativa de enfileirar além
-desse limite gera `FilaCheia`; a aplicação precisa tratar essa situação. O
-UUID permanece igual nos reenvios. IDs de solicitação identificam cada
-tentativa e permitem correlacionar a resposta correspondente.
+sensor, limitada a 1.000 leituras. A biblioteca sinaliza `FilaCheia` se a
+aplicação tentar inserir acima do limite. O sensor de exemplo aguarda uma
+vaga antes de gerar outra leitura. A coleta e o envio usam threads
+separadas e compartilham a fila protegida por uma trava, liberada antes
+das operações de rede. O UUID permanece igual nos reenvios. IDs de
+solicitação correlacionam cada tentativa à resposta correspondente.
 
 O broker verifica se o UUID já é conhecido. Para uma publicação nova, consulta
 o tópico e os inscritos. Sem inscritos, guarda o UUID e o resultado
@@ -109,7 +111,7 @@ estabelecer cotas individuais ou expiração de inscrições.
 ## Verificação e resultados disponíveis
 
 Os comandos reproduzíveis estão em [validação do broker](validacao_broker.md)
-e [avaliação da Clara](avaliacao.md). A suíte automatizada reúne 77 testes.
+e [avaliação da Clara](avaliacao.md). A validação de 21/11 executou 77 testes.
 Ela cobre os fluxos normais, deduplicação, falhas de gravação, ACKs individuais,
 reconexão, concorrência, limite de capacidade e limpeza de conexões.
 Um teste termina à força um processo separado após confirmar uma publicação
@@ -150,6 +152,14 @@ uma confirmação liberar espaço. O reinício preservou 10.000 pendências.
 Os arquivos estão em
 [`validacao-a23a3486314543788dbccde792daff5d`](../resultados/broker/validacao-a23a3486314543788dbccde792daff5d/).
 
+Em 27/11, o commit `79ee016` acrescentou dois
+[testes do sensor](../testes/test_sensor_agua.py). Um verifica coleta
+durante a espera de ACK, fila cheia, liberação de vaga e encerramento.
+O outro acumula leituras com o broker desligado e confirma, após o retorno
+do broker real, que os UUIDs chegam na ordem original. A suíte desse
+ajuste terminou com 79 testes aprovados. Esses testes funcionais são
+posteriores aos ensaios de desempenho descritos acima.
+
 As repetições com cargas variadas, os gráficos e a interpretação quantitativa
 de Clara ainda precisam ser incorporados antes da entrega final do relatório.
 
@@ -161,12 +171,14 @@ exatamente uma vez de ponta a ponta: o ACK do assinante significa entrada na
 fila RAM, e uma falha posterior pode perder essa leitura antes do processamento.
 A deduplicação local também se perde com o reinício do processo assinante.
 
-As filas do sensor são voláteis. Encerrar o processo antes da confirmação pode
-perder as leituras que só estavam na memória. O exemplo simples de sensor
-encerra em erro de conexão; a biblioteca preserva sua fila no mesmo objeto
-e permite reconexão por nova chamada, mas isso não transforma o exemplo em
-coleta contínua durante uma queda. O assinante reconecta automaticamente
-após perda de uma conexão estabelecida, reutilizando seu identificador.
+As filas do sensor são voláteis. Durante uma queda, o exemplo continua
+coletando até preencher a fila RAM. O emissor aguarda cinco segundos
+após uma falha de comunicação, tenta reconectar e retoma o envio na
+ordem original quando o broker volta. Com a fila cheia, a coleta fica
+suspensa até liberar espaço. Encerrar o processo antes da confirmação
+pode perder as leituras que só estavam na memória. O assinante reconecta
+automaticamente após perda de uma conexão estabelecida, reutilizando
+seu identificador.
 
 O limite de 10.000 restringe leituras pendentes no broker. Ele não limita o
 histórico de UUIDs concluídos, o número de inscrições ou conexões, nem a fila

@@ -128,6 +128,6 @@ ou inscricoes nao sao apagados automaticamente pelo banco.
 - PUBLICAR e ACK_PUBLICACAO integrados com o publicador real de quarta-feira.
 - Inscricoes, ENTREGAR e ACK_ENTREGA integrados com o assinante real de quinta.
 - Criar o topico antes de iniciar os exemplos de painel e sensor.
-- A documentacao de cliente da Clara ainda descreve limites da base de terca;
-  ela pode atualizar esse status com os resultados da integracao, sem mudar a API.
+- A [documentação do cliente](cliente.md) descreve os fluxos integrados de
+  publicação e entrega.
 - A validacao completa do broker esta em `docs/validacao_broker.md`.

@@ -1,8 +1,9 @@
 # Cliente Publish/Subscribe de temperaturas
 
-O cliente de quarta-feira está em `client/publicador.py`. Use um
-`Publicador` por conexão, chamando seus métodos em sequência. O sensor informa
-o tópico e a temperatura. A biblioteca mantém a fila, cria os UUIDs e usa
+O cliente publicador está em `client/publicador.py`. Use um `Publicador`
+por conexão e mantenha uma única rotina responsável por enviar e fechar
+essa conexão. Outra thread pode chamar `enfileirar()` enquanto o envio
+aguarda o ACK. A biblioteca mantém a fila, cria os UUIDs e usa
 `shared.protocolo` para escrever e ler os quadros TCP.
 
 ## Uso em Python
@@ -54,17 +55,41 @@ entregas pendentes.
    em RAM. Uma nova chamada a `publicar_proxima()` no mesmo objeto pode
    reconectar e tentar a mesma leitura. A fila se perde ao encerrar o processo.
 
+Uma trava protege a contagem, a inserção, a consulta à primeira leitura e
+a remoção da fila. A trava é liberada antes de conectar, enviar ou aguardar
+o ACK. O argumento opcional `parar` de `publicar_proxima()` aceita um
+`threading.Event` para interromper entre tentativas. Ao interromper sem
+confirmação definitiva, a chamada retorna `None` e preserva a leitura.
+
 ## Sensor simulado
 
-Da raiz do projeto, com o broker em execução:
+Da raiz do projeto:
 
 ```powershell
-python -m exemplos.sensor_agua --host 127.0.0.1 --porta 5000 --topico agua/temperatura
+python -m exemplos.sensor_agua --host 127.0.0.1 --porta 5000 --topico agua/temperatura --intervalo 1
 ```
 
-O sensor mostra o UUID, a espera de ACK, o reenvio por timeout e o resultado.
-Use `--cliente-id` para escolher a identificação. `--sem-identificacao`
-serve para um broker que permita produtores sem identificação.
+O intervalo é em segundos, aceita valores positivos e finitos e tem padrão
+de um segundo. `simular()` gera e enfileira as temperaturas. A thread de
+`enviar_leituras()` chama `publicar_proxima()` para drenar a mesma fila em
+ordem FIFO. Assim, a coleta continua durante uma espera de ACK ou quando
+o sensor inicia sem conexão. Após uma falha de comunicação, o emissor
+espera cinco segundos antes de tentar novamente com o mesmo publicador
+e o UUID original. Uma recusa sem resultado definitivo também mantém a
+leitura na primeira posição e adia a próxima tentativa.
+
+Ao atingir 1.000 leituras, incluindo a que aguarda confirmação, o sensor
+pausa a coleta até o emissor liberar uma vaga. Uma condição coordena o
+despertar das rotinas quando entra uma leitura ou uma vaga é liberada.
+`Ctrl+C` sinaliza a parada e aguarda a thread de envio fechar a conexão.
+Se houver uma operação de rede em andamento, ela pode aguardar até seu
+timeout.
+
+O sensor mostra o UUID, a espera de ACK, o reenvio por timeout e o
+resultado. Use `--cliente-id` para escolher a identificação.
+`--sem-identificacao` serve para um broker que permita produtores sem
+identificação. O [README](../README.md) descreve o ensaio com o broker
+temporariamente desligado.
 
 ## Verificação e integração
 
@@ -72,14 +97,14 @@ serve para um broker que permita produtores sem identificação.
 Os testes do publicador substituem chamadas locais do socket para exercitar
 fila, ordem, timeout e ACKs, sem subir um servidor TCP simulado. O teste
 com o broker da Mariana cobre identificação e reutilização da conexão.
-A criação de tópicos é exercitada pelos testes existentes do broker.
 
-O broker atual recusa a publicação com `REQUISICAO_INVALIDA`. Falta
-validar o sensor de ponta a ponta quando o broker implementar seleção dos
-inscritos, persistência da mensagem e dos destinatários, deduplicação por
-UUID, `OK` após gravação e `DESCARTADA_SEM_INSCRITOS` sem destinatários.
-Nesse momento, os testes de integração poderão cobrir publicação aceita,
-descarte e reenvio após perda do ACK sem gravação duplicada.
+Os testes de integração verificam persistência antes do ACK, descarte sem
+inscritos e reenvio sem duplicar a publicação. Os
+[testes do sensor](../testes/test_sensor_agua.py) verificam coleta durante
+a espera do ACK, pausa por fila cheia, retomada após liberar uma vaga e
+encerramento. Com o broker real, verificam também o acúmulo de leituras
+durante a indisponibilidade e a entrega na ordem dos UUIDs originais
+quando o broker volta.
 
 ## Cliente inscrito
 
@@ -134,20 +159,17 @@ Após perder uma conexão estabelecida, o receptor espera cinco segundos
 antes de cada nova tentativa. Ele recria o acumulador e se identifica com
 o mesmo ID. A fila e os UUIDs aceitos sobrevivem à reconexão no mesmo
 objeto em execução. Ao reiniciar o processo, ambos começam vazios.
-O mesmo ID permite ao broker recuperar inscrições e entregas pendentes
-quando esse fluxo estiver disponível. Chame `fechar()` ao encerrar o
-cliente para parar as tentativas.
+Com o mesmo ID, o broker recupera as entregas pendentes das inscrições
+persistidas. Chame `fechar()` ao encerrar o cliente para parar as tentativas.
 
-Com o tópico já criado e o broker oferecendo inscrições e entregas,
-execute da raiz do projeto:
+Com o broker em execução e o tópico já criado, execute da raiz do projeto:
 
 ```powershell
 python -m exemplos.painel_agua --cliente-id painel-agua-01 --topico agua/temperatura
 ```
 
-Com a versão atual do broker, a integração verifica identificação e
-criação de tópicos. Ainda falta verificar com o broker real inscrição,
-exclusão, cancelamento, resultados de operações com pendências,
-encaminhamento, registro de ACK e reentrega após reconexão. Os testes
-isolados cobrem os quadros e a lógica do cliente substituindo chamadas
-locais do socket.
+Os [testes de entrega](../testes/test_broker_entregas.py) com o broker real
+cobrem inscrição, exclusão, cancelamento, regras de pendências,
+encaminhamento, ACK e recuperação após reconexão. Os testes isolados
+cobrem os quadros e a lógica do cliente substituindo chamadas locais do
+socket.

@@ -1,9 +1,8 @@
 # Andamento em 21/11/2026
 
-Conferência baseada no cronograma de implementação e avaliação de Clara e
-Mariana e nos arquivos disponíveis no repositório. Implementação local pronta
-precisa ser publicada e incorporada à `main` para disponibilizar a integração
-à outra integrante.
+Registro histórico baseado no cronograma de implementação e avaliação de
+Clara e Mariana. A entrega técnica da Mariana, ainda local em 21/11, foi
+incorporada à `main` no merge `b5fafc2`.
 
 | Dia | Clara | Mariana |
 | --- | --- | --- |
@@ -35,8 +34,6 @@ biblioteca cliente, do protocolo nem do avaliador de Clara nesta etapa.
   e interpretação dos resultados.
 - Concluir a seção de método e avaliação de desempenho. Uma rodada local
   de cada cenário não permite generalizar o desempenho do sistema.
-- Atualizar o parágrafo final de `docs/cliente.md`, que ainda descreve a
-  integração como se inscrições e entregas não tivessem sido verificadas.
 
 A perda controlada do ACK de publicação já está automatizada no verificador
 do broker, com o publicador e o avaliador reais. Isso supre essa verificação
@@ -44,7 +41,7 @@ de integração sem modificar os arquivos sob responsabilidade de Clara.
 
 ## Fechamento conjunto
 
-1. Publicar e integrar os commits desta etapa.
+1. Publicar e integrar os commits desta etapa. Concluído no merge `b5fafc2`.
 2. Clara repetir a avaliação contra a revisão integrada, usando a consulta
    de estado para observar também as pendências persistidas.
 3. Mariana incorporar os gráficos e a avaliação final ao relatório.
@@ -55,3 +52,14 @@ de integração sem modificar os arquivos sob responsabilidade de Clara.
 
 O relatório atual é a base técnica consolidada. A entrega acadêmica completa
 ainda depende dos gráficos, da análise final e da revisão das duas integrantes.
+
+## Atualização de 27/11/2026
+
+- Clara publicou a coleta durante indisponibilidade do broker no commit
+  `79ee016`. O sensor passou a separar coleta e envio, esperar por espaço
+  na fila RAM e retomar o envio em ordem com os UUIDs originais.
+- A suíte do ajuste teve 79 testes aprovados, incluindo dois testes do sensor
+  para espera de ACK, fila cheia, retomada, encerramento e retorno do broker.
+- A descrição do cliente agora reflete os testes de inscrição e entrega já
+  integrados. Os resultados de 20 e 21/11 permanecem como registros das
+  respectivas execuções.

@@ -98,13 +98,16 @@ de bytes após o prefixo. Ao completar um quadro, chama `decodificar` e
 continua com os bytes restantes do bloco. Entre chamadas, o buffer guarda
 apenas o quadro parcial, limitado pelo tamanho máximo do protocolo.
 
-A biblioteca cliente e o broker devem criar um acumulador por conexão TCP,
-reutilizá-lo a cada leitura e consumir o iterador até o fim antes de passar
-o próximo bloco. Ao detectar o fim da conexão, devem chamar `finalizar()`.
+A biblioteca cliente cria um acumulador por conexão TCP, reutiliza-o a
+cada leitura e consome o iterador até o fim antes de passar o próximo
+bloco. Ao detectar o fim da conexão, chama `finalizar()`.
 Um prefixo inválido, um quadro malformado ou um fim de fluxo com quadro
 parcial gera `ErroProtocolo`. O erro invalida o acumulador daquela conexão.
 Se um bloco contiver quadros válidos antes de um erro, o iterador os
 entrega antes de sinalizar o erro.
+
+O broker lê primeiro os quatro bytes do prefixo e depois exatamente o
+tamanho validado do conteúdo antes de chamar o mesmo `decodificar()`.
 
 ```python
 from shared.protocolo import AcumuladorQuadros, Operacao, codificar
