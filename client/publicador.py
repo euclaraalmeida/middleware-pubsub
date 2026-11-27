@@ -3,6 +3,7 @@
 import logging
 from collections import deque
 from dataclasses import dataclass
+from threading import Lock
 from uuid import UUID, uuid4
 
 from shared.protocolo import (
@@ -39,42 +40,51 @@ class Leitura:
 
 
 class Publicador(ConexaoTCP):
-    """Usado sequencialmente, com uma publicação em trânsito por vez."""
+    """Permite enfileirar em outra thread, com um único responsável pelo envio."""
 
     def __init__(self, host="127.0.0.1", porta=5000, *, cliente_id=None):
         super().__init__(host, porta, cliente_id=cliente_id)
         self._fila = deque()
+        self._trava_fila = Lock()
 
     @property
     def pendentes(self):
-        return len(self._fila)
+        with self._trava_fila:
+            return len(self._fila)
 
     def enfileirar(self, topico, temperatura):
         """Valida e insere a leitura, retornando seu UUID."""
-        if self.pendentes >= CAPACIDADE_FILA:
-            raise FilaCheia(f"A fila já contém {CAPACIDADE_FILA} leituras")
-        leitura = Leitura(uuid4(), topico, temperatura)
-        # Valida os campos com o protocolo antes de ocupar um lugar na fila.
-        leitura.codificar_publicacao(1)
-        self._fila.append(leitura)
+        with self._trava_fila:
+            if len(self._fila) >= CAPACIDADE_FILA:
+                raise FilaCheia(f"A fila já contém {CAPACIDADE_FILA} leituras")
+            leitura = Leitura(uuid4(), topico, temperatura)
+            # Valida os campos com o protocolo antes de ocupar um lugar na fila.
+            leitura.codificar_publicacao(1)
+            self._fila.append(leitura)
         return leitura.uuid
 
     def fechar(self):
         """Fecha o transporte e mantém as leituras em RAM."""
         self._fechar_conexao()
 
-    def publicar_proxima(self):
-        """Publica a primeira leitura. Retorna o resultado do ACK ou None se vazia.
+    def publicar_proxima(self, *, parar=None):
+        """Retorna o resultado do ACK ou None se a fila estiver vazia ou o envio parar.
 
         Repete em caso de timeout do ACK. Erros de conexão são propagados e
         uma nova chamada pode reconectar e tentar a mesma leitura.
+        Um evento opcional permite interromper entre tentativas, preservando a fila.
         """
-        if not self._fila:
+        with self._trava_fila:
+            if not self._fila:
+                return None
+            leitura = self._fila[0]
+        if parar is not None and parar.is_set():
             return None
-        leitura = self._fila[0]
         try:
             self.conectar()
             while True:
+                if parar is not None and parar.is_set():
+                    return None
                 identificador = self._proximo_id()
                 self._enviar(leitura.codificar_publicacao(identificador))
                 LOG.info("%s aguardando ACK de publicação", leitura.uuid)
@@ -92,7 +102,9 @@ class Publicador(ConexaoTCP):
 
         resultado = ack.campos["resultado"]
         if resultado in (Resultado.OK, Resultado.DESCARTADA_SEM_INSCRITOS):
-            self._fila.popleft()
+            with self._trava_fila:
+                self._fila.popleft()
+            LOG.info("%s resultado definitivo: %s", leitura.uuid, resultado.name)
         else:
             LOG.warning("%s recusada (%s), mantida na fila", leitura.uuid, resultado.name)
         return resultado
