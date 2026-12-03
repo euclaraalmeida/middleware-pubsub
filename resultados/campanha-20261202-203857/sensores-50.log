@@ -1,0 +1,16 @@
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+resultados\campanha-20261202-203857\sensores-50\sensores\957059b5331b4c04a290e7481789fa4d\rep-01 | aceitas=477 chegadas=478 erros=0
+resultados\campanha-20261202-203857\sensores-50\sensores\957059b5331b4c04a290e7481789fa4d\rep-02 | aceitas=485 chegadas=485 erros=0
+resultados\campanha-20261202-203857\sensores-50\sensores\957059b5331b4c04a290e7481789fa4d\rep-03 | aceitas=497 chegadas=497 erros=0

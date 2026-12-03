@@ -1,0 +1,471 @@
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+resultados\campanha-20261202-203857\sensores-100\sensores\8bd8e116670f4717ad29b430de9a0f79\rep-01 | aceitas=811 chegadas=813 erros=0
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+resultados\campanha-20261202-203857\sensores-100\sensores\8bd8e116670f4717ad29b430de9a0f79\rep-02 | aceitas=815 chegadas=817 erros=0
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 184, in _tratar
+    resultado = self.server.armazenamento.publicar(
+        campos["uuid"], campos["topico"], campos["temperatura"],
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 123, in publicar
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+resultados\campanha-20261202-203857\sensores-100\sensores\8bd8e116670f4717ad29b430de9a0f79\rep-03 | aceitas=787 chegadas=792 erros=0

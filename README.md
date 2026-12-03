@@ -117,7 +117,7 @@ Use Ctrl+C para encerrar cada programa.
    O painel reconecta com o mesmo ID. Compare os UUIDs enfileirados
    durante a queda com os UUIDs mostrados no painel.
 
-Os comandos para os seis cenários de carga e as métricas coletadas estão
+Os comandos para os três cenários de desempenho e as métricas coletadas estão
 em [docs/avaliacao.md](docs/avaliacao.md).
 
 ## Capacidade e verificacao do broker
@@ -138,7 +138,7 @@ Execute a consulta em outro terminal. Ela le somente o banco, sem mudar o
 protocolo. O limite nao apaga pendencias antigas nem altera inscricoes offline.
 
 A verificacao abaixo inicia seu proprio broker e banco temporario, repete os
-seis cenarios da Clara, perde um ACK de publicacao de forma controlada e
+seis cenarios historicos da Clara, perde um ACK de publicacao de forma controlada e
 preenche as 10.000 vagas pela rede. Aguarde o termino; nao precisa abrir outro
 servidor. Os registros sao gravados em `resultados/broker/`.
 

@@ -1,0 +1,143 @@
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+resultados\campanha-20261202-203857\assinantes-25\assinantes\2cf9dbe4d79b49858aeaa9afe8bff093\rep-01 | aceitas=100 chegadas=2500 erros=0
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+resultados\campanha-20261202-203857\assinantes-25\assinantes\2cf9dbe4d79b49858aeaa9afe8bff093\rep-02 | aceitas=99 chegadas=2475 erros=0
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+Falha no armazenamento; encerrando conexao
+Traceback (most recent call last):
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 96, in handle
+    self._tratar(mensagem)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\servidor.py", line 143, in _tratar
+    confirmada = self.server.armazenamento.confirmar_entrega(
+        mensagem.campos["uuid"], self.cliente_id,
+    )
+  File "C:\Users\clara\Documents\middleware-pubsub\broker\armazenamento.py", line 179, in confirmar_entrega
+    conexao.execute("BEGIN IMMEDIATE")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+Conex�o com o broker perdida: O broker encerrou a conex�o
+resultados\campanha-20261202-203857\assinantes-25\assinantes\2cf9dbe4d79b49858aeaa9afe8bff093\rep-03 | aceitas=95 chegadas=2375 erros=0

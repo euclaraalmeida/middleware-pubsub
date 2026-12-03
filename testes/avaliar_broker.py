@@ -30,7 +30,7 @@ def exigir(condicao, texto):
 
 def cenario(broker, pasta, nome, parametros):
     comando = [
-        sys.executable, "-B", "-m", "exemplos.avaliar", *parametros,
+        sys.executable, "-B", "-m", "exemplos.avaliar_historico", *parametros,
         "--porta", str(broker.endereco[1]), "--saida", str(pasta / nome),
         "--versao", "broker com capacidade; fontes em manifesto.txt",
     ]

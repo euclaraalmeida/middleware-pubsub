@@ -1,83 +1,150 @@
-# Avaliação do cenário de sensores remotos
+# Avaliação de desempenho
 
-O avaliador executa os clientes reais contra o broker TCP da Mariana. Cada
-execução cria um tópico e IDs próprios para isolar os dados. Use um broker e
-um banco reservados para avaliação, pois os tópicos, as inscrições e os
-resultados por UUID ficam no SQLite.
+O avaliador usa clientes e broker reais, TCP local e um SQLite novo por
+repetição. O broker roda em processo separado. Cada comando executa uma
+configuração, com três repetições por padrão, e encerra seus componentes.
+Não é necessário iniciar o broker manualmente.
 
-## Como repetir os cenários
+## Cenário 1. Sensores concorrentes
 
-Na raiz do projeto, inicie o broker em um terminal:
-
-```powershell
-python -B -m broker --banco dados/avaliacao.db
-```
-
-Em outro terminal, rode os cenários na sequência abaixo. Os comandos usam
-os parâmetros dos ensaios de sexta. O host padrão é local. Use `--host` e
-`--porta` para indicar outro broker e `--versao` para registrar a revisão.
+Compare 1, 50, 100, 250 e 500 sensores enviando ao mesmo tópico com um
+assinante. Mantenha a mesma taxa por sensor e a janela de 10 segundos em
+todas as configurações. A taxa é a cadência solicitada à coleta do sensor.
+A aplicação pode gerar menos quando sua fila enche ou quando a máquina
+fica sobrecarregada. Os resultados registram as leituras efetivamente geradas.
 
 ```powershell
-python -B -m exemplos.avaliar basico --mensagens 20 --intervalo 0.03 --duracao 5 --espera 2.5
-python -B -m exemplos.avaliar produtores --mensagens 20 --intervalos 0 0.02 0.08 --duracao 5 --espera 2.5
-python -B -m exemplos.avaliar dois-assinantes --mensagens 20 --intervalo 0.03 --duracao 5 --espera 2.5
-python -B -m exemplos.avaliar lento --mensagens 20 --intervalo 0.02 --lentidao 0.10 --duracao 5 --espera 2.5
-python -B -m exemplos.avaliar desconectado --mensagens 20 --intervalo 0.03 --desconexao 0.55 --duracao 5 --espera 2.5
-python -B -m exemplos.avaliar rajadas --mensagens 60 --intervalo 0.10 --lote 30 --duracao 5 --espera 2.5
+python -B -m exemplos.avaliar sensores --sensores 50 --assinantes 1 --taxa 1 --duracao 10 --repeticoes 3
 ```
 
-| Cenário | Configuração |
-| --- | --- |
-| `basico` | Um produtor e um assinante ativo. |
-| `produtores` | Um produtor por valor de `--intervalos`, com um assinante ativo. |
-| `dois-assinantes` | Um produtor e dois assinantes ativos. |
-| `lento` | Um produtor e dois assinantes. O segundo pausa entre consumos. A thread de recepção continua aceitando e confirmando entradas na fila. |
-| `desconectado` | Um assinante continua ativo e o outro fecha a conexão depois de se inscrever. Após `--desconexao`, o segundo abre outra conexão com o mesmo ID. |
-| `rajadas` | O produtor coloca até `--lote` leituras na fila de uma vez e drena o lote antes de começar o próximo. |
+Repita o comando com cada quantidade de sensores. Compare publicações
+aceitas por segundo, mediana e p95 de ACK, reenvios e erros. Uma tendência
+de latência ou vazão pode indicar saturação sob a carga observada. Identificar
+sua causa exige evidência adicional.
 
-`--mensagens` é o teto gerado por produtor. `--duracao` limita a janela
-para iniciar novos lotes. O cliente envia uma leitura por vez e aguarda o
-ACK, por isso a taxa obtida inclui a espera pelo broker. O intervalo é
-contado após drenar o lote anterior. O envio em andamento pode ultrapassar
-a duração configurada enquanto aguarda um ACK. `--espera` define a janela
-de observação após o fim dos produtores e a margem para drenar a saída.
-Para o cenário desconectado, dê tempo para o retorno e a drenagem nessa
-janela. Um erro de conexão ou uma publicação recusada aparece no CSV e
-gera código de saída 1.
+## Cenário 2. Destinatários e capacidade
 
-## Arquivos e métricas
+### Parte A. Assinantes ativos
 
-A saída padrão está em `resultados/<cenario>/<id-da-execucao>/`.
-Use `--saida` para escolher outra raiz.
+Mantenha dez sensores à mesma taxa e compare 1, 10, 25 e 50 assinantes.
+Cada publicação aceita pode gerar uma entrega para cada inscrito. Compare
+a latência de publicação e de chegada, as chegadas por segundo e as
+confirmações persistidas. Mantenha constantes taxa, duração e número de
+sensores entre as configurações.
 
-- `eventos.csv` guarda os eventos por UUID, cliente e ID da solicitação
-  quando disponível. Os eventos incluem tentativa de envio, ACK,
-  chegada, reentrega, consumo, desconexão, retorno e fila cheia.
-- `resumo.csv` guarda parâmetros, horário UTC, ambiente Python e SO,
-  contagens, pendências de saída e taxa de publicações aceitas.
-- `assinantes.csv` guarda chegadas únicas, consumo, reentregas, pico
-  inferido de fila, taxa e mediana de latência por assinante.
+```powershell
+python -B -m exemplos.avaliar assinantes --sensores 10 --assinantes 10 --taxa 1 --duracao 10 --repeticoes 3
+```
 
-Os clientes do avaliador compartilham um processo e um relógio
-`time.monotonic()`. O UUID já existente liga os eventos sem mudar o
-protocolo. Os clientes continuam usando conexões TCP distintas.
+### Parte B. Assinante offline
 
-| Medição | Início e fim |
-| --- | --- |
-| Latência do ACK | Da chamada de envio de uma tentativa até o retorno do ACK correlacionado por ID e UUID. Inclui o envio local, TCP, broker e a leitura da resposta. |
-| Latência de chegada | Do primeiro envio observado do UUID até o assinante decodificar a primeira entrega. Inclui espera por reconexão ou reenvio, se houver. |
-| Publicação e retransmissão | Conta UUIDs com tentativa de envio, tentativas totais, tentativas adicionais por UUID e resultados `OK` ou descarte. Uma tentativa registrada pode falhar no socket antes de chegar ao broker. |
-| Recepção e consumo | Chegada única é contada por assinante. A mesma publicação entregue a dois assinantes conta como duas chegadas. O consumo é registrado quando a aplicação retira a leitura da fila. |
-| Pendências | A saída soma as filas dos produtores ao final. `pendentes_consumo` conta chegadas ainda sem consumo. `esperadas_nao_observadas` compara publicações com ACK `OK` às chegadas de cada assinante. Esses números descrevem a observação dos clientes. |
-| Taxa | Publicações aceitas por segundo usam a janela dos produtores. Chegadas por segundo usam a janela total, incluindo observação e encerramento das conexões. |
+O avaliador inscreve dois painéis e desconecta um deles. Publica até
+preencher o broker, verifica no SQLite a quantidade de leituras pendentes
+e envia uma leitura extra. Se a chamada extra terminar durante
+`--observacao`, o ensaio falha. Depois, o painel retorna com o mesmo ID
+e confirma suas entregas. O ensaio aguarda a aceitação da leitura extra
+e a drenagem das entregas no SQLite.
 
-Ausência de amostras de latência gera campo vazio. Valores em zero nas
-contagens representam zero eventos observados. O cenário lento mede
-atraso de consumo na aplicação. A fila e o conjunto de UUIDs do assinante
-ficam em RAM, e a instrumentação registra eventos em RAM até gravar os CSVs.
-Os ensaios medem o ambiente local e incluem o custo da instrumentação e
-do agendamento das threads. A latência não é comparável entre relógios
-independentes de dois processos por este método.
+```powershell
+python -B -m exemplos.avaliar capacidade --capacidade 100 --observacao 1 --repeticoes 3
+```
+
+Repita com 500 e 1.000. O limite é aplicado somente ao broker dessa
+repetição. A espera da leitura extra é medida do primeiro envio observado
+até o ACK final. Ela inclui a observação deliberada e a reconexão.
+O tempo de recuperação vai do início da reconexão à primeira consulta
+que encontra zero entregas pendentes.
+
+## Cenário 3. Rajada e queda do broker
+
+O sensor começa com o broker disponível. O avaliador termina o processo
+do broker e, após a pausa, inicia outro processo na mesma porta e com
+o mesmo SQLite. Sensor e painel continuam ativos. O sensor coleta e
+reenvia com a FIFO existente, que comporta até 1.000 leituras. Ao atingir
+o limite, a espera por espaço aparece nos eventos.
+
+```powershell
+python -B -m exemplos.avaliar queda --taxa 10 --queda 5 --repeticoes 3
+python -B -m exemplos.avaliar queda --taxa 25 --queda 15 --repeticoes 3
+python -B -m exemplos.avaliar queda --taxa 50 --queda 30 --repeticoes 3
+```
+
+Use `--duracao` para ajustar o período ativo anterior à queda. O conjunto
+`coorte_retorno` reúne UUIDs enfileirados antes do retorno observado
+que ainda não tinham ACK `OK` naquele momento. O avaliador continua
+coletando durante a recuperação, registra separadamente as novas leituras
+e mede o tempo e a vazão até o ACK de todos os UUIDs da coorte. O atraso
+de reconexão do cliente integra esse tempo. Os três pares variam taxa e
+duração simultaneamente. Para isolar o efeito de uma variável, mantenha
+a outra fixa.
+
+## CSVs e interpretação
+
+Use `--saida` para mudar a raiz e `--versao` para registrar a revisão.
+A saída padrão é `resultados/experimentos/<modo>/<id>/rep-NN/`. Repetições
+independentes têm tópicos e bancos isolados. São quatro modos de terminal
+para os três cenários, pois o segundo tem duas partes.
+
+- `resumo.csv` registra configuração, repetição, ambiente, resultados
+  e erros. Os campos sem amostra ficam vazios quando aplicável.
+- `eventos.csv` registra os tempos monotônicos relativos, UUID, cliente,
+  tentativa, chegada, consumo, filas, retorno e erros.
+- `broker.csv` registra amostras do SQLite. Uma leitura pode ocupar
+  uma vaga com várias entregas individuais pendentes.
+
+A janela de carga começa depois da preparação das conexões. Nos modos
+`sensores` e `assinantes`, taxas e percentis da janela usam ACKs e chegadas
+observados até o final dos segundos configurados. Os totais incluem
+o encerramento. O campo `aceitas` conta UUIDs com ACK `OK`. Uma leitura sem
+ACK observado pode ainda estar na fila ou já ter sido aceita pelo broker.
+Compare esses campos com as pendências e os erros, especialmente em
+ensaios interrompidos.
+
+A latência de ACK começa no envio da tentativa confirmada. A latência de
+chegada começa no primeiro envio daquele UUID. Os dois eventos usam
+o relógio monotônico do processo dos clientes. O p95 usa o posto
+`ceil(0,95 × n)`, e as latências do resumo usam milissegundos. A medição
+inclui TCP, agendamento e instrumentação. A contagem de confirmações
+persistidas combina entregas confirmadas ainda no SQLite com publicações
+já concluídas, multiplicadas pelo número fixo de inscritos da repetição.
+Na parte A, a taxa de confirmações persistidas usa uma consulta feita
+logo após a marca de fim da janela. O intervalo até essa amostra é
+registrado separadamente da janela de ACKs e chegadas.
+
+A saída distingue reenvios do publicador, reentregas observadas na rede
+e duplicatas consumidas pela aplicação. As leituras sem ACK observado
+ou ainda pendentes no fim do prazo indicam resultado incompleto. O pico
+de fila é observado durante as inserções e no fim da execução. O ensaio
+de queda encerra o processo do broker e preserva o arquivo SQLite.
+Ele não representa falha física de disco ou energia.
+
+Cada sensor usa as rotinas reais de coleta e envio, com threads próprias.
+A máquina que executa o teste pode limitar as configurações maiores.
+Os CSVs registram sistema operacional, Python, processador, CPUs lógicas
+e memória física quando disponível. Execute uma configuração de cada vez
+e controle as outras cargas na máquina para comparar repetições.
+
+## Validação inicial dos novos cenários
+
+A validação usou uma repetição por modo, com saídas temporárias. Em
+`sensores`, dois produtores entregaram oito leituras a um painel. Em
+`assinantes`, dois produtores enviaram oito leituras e os dois painéis
+registraram 16 chegadas no total. No ensaio de capacidade 4, a publicação
+extra esperou o retorno do painel e o broker confirmou as dez entregas
+das cinco leituras. Na queda curta, as quatro leituras pendentes na volta
+receberam ACK e chegaram ao painel. Todos os ensaios terminaram com zero
+pendências persistidas e zero duplicatas consumidas.
+
+Esses ensaios verificam a coleta e a recuperação. A campanha com as
+configurações maiores e três repetições por configuração ainda deve ser
+executada.
+
+## Histórico
+
+Os CSVs antigos permanecem em seus diretórios originais. O
+[verificador de compatibilidade](validacao_broker.md) usa o módulo
+`exemplos.avaliar_historico` para reproduzir a validação anterior, sem
+misturar essas execuções com a campanha acima.
 
 ## Ensaios executados em 20/11/2026
 
