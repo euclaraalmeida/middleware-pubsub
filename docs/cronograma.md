@@ -26,14 +26,15 @@ Os registros de validação local ficam em `resultados/broker/`. Os resultados
 anteriores de Clara permanecem nos diretórios originais. Não há alteração da
 biblioteca cliente, do protocolo nem do avaliador de Clara nesta etapa.
 
-## O que ainda depende de Clara
+## O que foi integrado na etapa de 21/11
 
-- Repetir cenários com diferentes números de sensores, inscritos e rajadas,
-  guardando parâmetros, ambiente e revisão do broker atualizado.
-- Gerar os gráficos de latência, vazão, filas e confirmações, com unidades
-  e interpretação dos resultados.
-- Concluir a seção de método e avaliação de desempenho. Uma rodada local
-  de cada cenário não permite generalizar o desempenho do sistema.
+- Repetições com diferentes números de sensores, inscritos, capacidade e
+  quedas de broker, guardando parâmetros, ambiente e revisão atualizada
+  (concluído em 02/12 no commit `d6d61bd`).
+- Geração dos seis gráficos de latência, vazão, filas, confirmações e
+  recuperação em `resultados/campanha-20261202-203857/graficos/`.
+- Incorporação da análise quantitativa e dos gargalos observados em
+  [docs/relatorio.md](relatorio.md).
 
 A perda controlada do ACK de publicação já está automatizada no verificador
 do broker, com o publicador e o avaliador reais. Isso supre essa verificação
@@ -43,15 +44,10 @@ de integração sem modificar os arquivos sob responsabilidade de Clara.
 
 1. Publicar e integrar os commits desta etapa. Concluído no merge `b5fafc2`.
 2. Clara repetir a avaliação contra a revisão integrada, usando a consulta
-   de estado para observar também as pendências persistidas.
-3. Mariana incorporar os gráficos e a avaliação final ao relatório.
+   de estado para observar também as pendências persistidas. Concluído em `d6d61bd`.
+3. Incorporar os gráficos e a avaliação final ao relatório. Concluído em [docs/relatorio.md](relatorio.md).
 4. Conferir os comandos em ambiente limpo e ensaiar a apresentação e a defesa
    individual. Cada integrante deve explicar suas decisões e as limitações.
-5. Identificar a versão final do código e preparar a entrega no formato pedido
-   pelo professor.
-
-O relatório atual é a base técnica consolidada. A entrega acadêmica completa
-ainda depende dos gráficos, da análise final e da revisão das duas integrantes.
 
 ## Atualização de 27/11/2026
 
@@ -63,3 +59,16 @@ ainda depende dos gráficos, da análise final e da revisão das duas integrante
 - A descrição do cliente agora reflete os testes de inscrição e entrega já
   integrados. Os resultados de 20 e 21/11 permanecem como registros das
   respectivas execuções.
+
+## Atualização de 02/12/2026
+
+- Commit `ca70a66`: Clara adicionou o teste ponta a ponta `pytest` em
+  [testes/test_fluxo_sensor_e2e.py](../testes/test_fluxo_sensor_e2e.py),
+  mantendo a compatibilidade com `python -m unittest discover`.
+- Commit `d6d61bd`: Clara consolidou os três cenários de desempenho
+  (`sensores`, `assinantes`/`capacidade` e `queda`), executando três
+  repetições por configuração na campanha
+  [`campanha-20261202-203857`](../resultados/campanha-20261202-203857/) e
+  gerando os seis gráficos finais em `exemplos/gerar_graficos.py`.
+- O relatório técnico ([docs/relatorio.md](relatorio.md)) e a documentação
+  do repositório foram atualizados para refletir a campanha consolidada.

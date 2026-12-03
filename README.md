@@ -5,8 +5,10 @@ binario compartilhado e persistencia SQLite no broker.
 
 ## Requisitos
 
-Python 3.11 ou superior. Esta etapa usa somente a biblioteca padrao do Python;
-nao e necessario instalar pacotes com pip.
+Python 3.11 ou superior. O broker, a biblioteca cliente e a suíte `unittest`
+usam somente a biblioteca padrão do Python; `pytest` (opcional para o teste
+ponta a ponta `testes/test_fluxo_sensor_e2e.py`) e `matplotlib` (opcional para
+`exemplos/gerar_graficos.py`) são usados apenas nesses utilitários extras.
 
 ## Executar os testes
 
@@ -17,7 +19,12 @@ python -m unittest discover -s testes -v
 ```
 
 Os testes do broker usam portas livres e bancos temporarios. Nao e necessario
-iniciar outro servidor para executa-los.
+iniciar outro servidor para executa-los. Para rodar também o teste ponta a ponta
+com `pytest` (opcional):
+
+```powershell
+python -m pytest testes/test_fluxo_sensor_e2e.py -v
+```
 
 ## Iniciar o broker
 

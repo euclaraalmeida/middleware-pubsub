@@ -135,9 +135,16 @@ das cinco leituras. Na queda curta, as quatro leituras pendentes na volta
 receberam ACK e chegaram ao painel. Todos os ensaios terminaram com zero
 pendências persistidas e zero duplicatas consumidas.
 
-Esses ensaios verificam a coleta e a recuperação. A campanha com as
-configurações maiores e três repetições por configuração ainda deve ser
-executada.
+## Campanha consolidada em 02/12/2026
+
+A campanha completa com três repetições por configuração foi executada na
+revisão `ca70a66` e consolidada em
+[`resultados/campanha-20261202-203857`](../resultados/campanha-20261202-203857/),
+com os parâmetros em [`execucoes.csv`](../resultados/campanha-20261202-203857/execucoes.csv),
+o resumo consolidado em [`consolidado.csv`](../resultados/campanha-20261202-203857/consolidado.csv)
+e os seis gráficos PNG/SVG em [`graficos`](../resultados/campanha-20261202-203857/graficos/).
+A síntese quantitativa dos resultados e gargalos está incorporada em
+[relatório técnico](relatorio.md).
 
 ## Histórico
 

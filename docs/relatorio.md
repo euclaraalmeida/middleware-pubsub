@@ -157,11 +157,44 @@ Em 27/11, o commit `79ee016` acrescentou dois
 durante a espera de ACK, fila cheia, liberação de vaga e encerramento.
 O outro acumula leituras com o broker desligado e confirma, após o retorno
 do broker real, que os UUIDs chegam na ordem original. A suíte desse
-ajuste terminou com 79 testes aprovados. Esses testes funcionais são
-posteriores aos ensaios de desempenho descritos acima.
+ajuste terminou com 79 testes aprovados. Em 02/12, o commit `ca70a66`
+adicionou ainda o teste ponta a ponta em
+[testes/test_fluxo_sensor_e2e.py](../testes/test_fluxo_sensor_e2e.py) (`pytest`),
+validando o ciclo completo até a consulta de estado em `broker/estado.py`.
 
-As repetições com cargas variadas, os gráficos e a interpretação quantitativa
-de Clara ainda precisam ser incorporados antes da entrega final do relatório.
+### Campanha consolidada de desempenho (02/12/2026)
+
+Em 02/12 (`d6d61bd`), foi executada a campanha de avaliação com **três
+repetições por configuração** em processo separado para o broker e SQLite
+isolado por repetição, registrada em
+[`resultados/campanha-20261202-203857`](../resultados/campanha-20261202-203857/)
+(com os gráficos em
+[`graficos`](../resultados/campanha-20261202-203857/graficos/)).
+
+1. **Cenário 1 — Sensores concorrentes** (`1`, `50`, `100`, `250`, `500` sensores × `1` assinante, `1 leitura/s`, janela `10 s`):
+
+| Sensores | Aceitas (faixa) | Mediana vazão (pub/s) | Mediana ACK (ms) | Mediana p95 ACK (ms) | Retransmissões (soma 3 rep.) | Erros comunicação (soma 3 rep.) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 10 | 1,00 | 5,95 | 11,02 | 0 | 0 |
+| 50 | 477–497 | 47,50 | 136,99 | 2.666,49 | 1 | 1 |
+| 100 | 787–815 | 76,59 | 163,99 | 3.194,83 | 59 | 36 |
+| 250 | 752–989 | 85,59 | 250,68 | 4.038,21 | 475 | 408 |
+| 500 | 1.009–1.096 | 96,98 | 411,24 | 4.397,54 | 1.160 | 1.005 |
+
+O broker manteve zero erros de execução e zero entregas pendentes ao final, mas
+atingiu **platô de vazão próximo a ~97 publicações/s** em 500 sensores, com
+forte crescimento da latência de cauda (p95 próximo ao timeout de 5 s) e aumento
+de retransmissões por contenção na escrita única do SQLite e grande número de
+conexões/threads simultâneas.
+
+2. **Cenário 2 — Destinatários (*fan-out*) e capacidade com assinante offline**:
+   - **Parte A (`10` sensores × `1`, `10`, `25`, `50` assinantes ativos, `10 s`):** com `1`, `10` e `25` assinantes, todas as repetições concluíram sem erros (`erros_execucao = 0`) e sem pendências finais; a mediana do ACK subiu de `49,85 ms` (`1` assinante) para `159,84 ms` (`25` assinantes), e a mediana de entrega de `110,61 ms` para `241,54 ms`. Com **`50` assinantes**, a mediana da vazão caiu para `7,90 pub/s` (p95 do ACK `2.536,97 ms`) e a repetição 2 atingiu *timeout* de drenagem (`1.954` entregas pendentes ao final), evidenciando o custo multiplicativo do *fan-out* nas gravações em `entregas` e envios simultâneos.
+   - **Parte B (`capacidade` `100`, `500`, `1.000` com `1` assinante offline):** em todas as configurações a leitura extra aguardou a janela de observação (`1,05–1,06 s` de espera mediana, sem ACK antecipado) e foi aceita após o retorno do painel; o tempo de confirmação de todas as pendências escalou linearmente (`2,56 s` para `100`, `15,71 s` para `500` e `31,86 s` para `1.000` leituras).
+
+3. **Cenário 3 — Rajada e queda do broker** (`10/s por 5 s`, `25/s por 15 s`, `50/s por 30 s`):
+   - Em `10/s` por `5 s`, acumularam-se `49` leituras na volta (mediana) com recuperação da coorte em `1,68 s`.
+   - Em `25/s` por `15 s`, acumularam-se `327` leituras com recuperação em `13,49 s`.
+   - Em `50/s` por `30 s`, a fila RAM do sensor atingiu o teto de `1.000` leituras (`fila_cheia` registrado em `2`, `24` e `8` eventos nas três repetições), acumulando `977` leituras pendentes na volta e drenando todas em `31,34 s` (mediana), com zero pendências finais e zero duplicatas na aplicação.
 
 ## Garantias e limitações
 
@@ -198,7 +231,11 @@ de confirmar e recupera entregas pendentes. Os identificadores permitem
 repetir tentativas sem criar novas publicações. A capacidade global aplica
 espera quando um inscrito impede a conclusão de muitas leituras.
 
-Para a entrega acadêmica, faltam consolidar os gráficos e a análise de cargas
-repetidas, revisar este texto em conjunto e identificar a revisão final no
-Git. O [andamento do cronograma](cronograma.md) separa essas pendências por
-responsabilidade.
+Os testes automatizados (79 testes `unittest` + teste E2E `pytest`), a
+validação de saturação de 10.000 vagas e a campanha consolidada de três
+repetições por cenário confirmam as garantias funcionais do sistema e
+delimitam seus principais gargalos experimentais: contenção de escrita única
+no SQLite (~97 pub/s de platô até 500 sensores), custo de *fan-out* com 50
+assinantes e teto de 1.000 leituras na fila RAM do sensor durante quedas
+prolongadas em alta taxa. O [andamento do cronograma](cronograma.md) registra
+a evolução das entregas da dupla.
