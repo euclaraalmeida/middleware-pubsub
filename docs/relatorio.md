@@ -169,7 +169,9 @@ A vazão mediana subiu de 1,00 publicação aceita/s com um sensor para 47,50
 com 50, 76,59 com 100, 85,59 com 250 e 96,98 com 500. Dobrar de 250 para
 500 sensores acrescentou cerca de 11,4 publicações aceitas/s nesta máquina.
 No mesmo intervalo, a mediana da latência de ACK subiu de 250,68 para
-411,24 ms. Os logs registraram `database is locked` nas cargas a partir
+411,24 ms, e o p95 do ACK passou de 4.038,21 para 4.397,54 ms
+(medianas dos p95 por repetição). As três repetições com 500 sensores
+somaram 1.160 retransmissões e 1.005 erros de comunicação. Os logs registraram `database is locked` nas cargas a partir
 de 50 sensores. Isso evidencia contenção nas escritas nessas execuções.
 O ensaio não separa seu efeito dos custos de agendamento e comunicação.
 
@@ -193,6 +195,8 @@ Com um assinante offline, as três capacidades testadas ficaram cheias e
 a publicação extra aguardou a liberação de uma vaga. Após o início da
 reconexão, os tempos medianos para zerar as entregas pendentes foram
 2,56 s, 15,71 s e 31,86 s nas capacidades de 100, 500 e 1.000 leituras.
+A espera mediana da leitura extra ficou entre 1,05 e 1,06 s,
+incluindo 1 s de observação antes da reconexão.
 
 Na interrupção real do broker, as combinações de 10 leituras/s e 5 s,
 25 leituras/s e 15 s, e 50 leituras/s e 30 s acumularam medianas de 49,

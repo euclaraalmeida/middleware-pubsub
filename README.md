@@ -59,6 +59,12 @@ ponta a ponta:
 python -B -m pytest -q testes
 ```
 
+Para rodar somente o teste de ponta a ponta:
+
+```powershell
+python -B -m pytest -q testes/test_fluxo_sensor_e2e.py
+```
+
 Os testes de integração usam portas livres e bancos temporários.
 Os comandos dos ensaios de desempenho estão em
 [avaliação](docs/avaliacao.md). A API está descrita em

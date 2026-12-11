@@ -40,8 +40,8 @@ python -B -m testes.avaliar_broker
 Não inicie outro broker para esse comando. Ele inicia e encerra os seus
 próprios servidores. As etapas são:
 
-1. Rodar os seis cenários do avaliador da Clara com os parâmetros dos ensaios
-   iniciais, contra o broker com capacidade implementada.
+1. Rodar os seis cenários históricos de `exemplos.avaliar_historico` com os
+   parâmetros dos ensaios iniciais, contra o broker com capacidade implementada.
 2. Executar uma publicação com o primeiro ACK suprimido no envio do broker.
    O cliente real espera cinco segundos e repete o mesmo UUID. A primeira
    entrega já pode ter sido concluída; o resultado persistido impede recriá-la.
@@ -100,6 +100,8 @@ offline e depois confirma apenas uma entrega.
 
 Os testes de reinício cobrem encerramento normal e término forçado do processo,
 sem simular queda de energia ou falha física do armazenamento. Os cenários
-locais validam integração e coleta; uma execução de cada não caracteriza o
-desempenho geral. Os tempos incluem SQLite, TCP, agendamento e instrumentação.
-Repetições, cargas mais variadas e gráficos permanecem na avaliação da Clara.
+locais de 21/11 validam integração e coleta; uma execução de cada não
+caracteriza o desempenho geral. Os tempos incluem SQLite, TCP, agendamento e
+instrumentação. A campanha posterior com repetições, cargas variadas e gráficos
+está documentada em [avaliação de desempenho](avaliacao.md) e consolidada em
+[relatório técnico](relatorio.md).
