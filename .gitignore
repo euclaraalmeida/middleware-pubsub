@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 .venv/
 dados/
+/resultados/**/*.csv
+/resultados/**/*.log
+/resultados/broker/
+/resultados/experimentos/

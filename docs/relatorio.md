@@ -1,25 +1,41 @@
 # Middleware Publish/Subscribe para sensores remotos
 
-Clara Almeida e Mariana Sarinho — Programação Distribuída
+Maria Clara e Mariana — Programação Distribuída
+
+Instituto Federal da Paraíba · Campus João Pessoa · Prof. Ruan Delgado Gomes
 
 ## Cenário e objetivo
 
-Sensores remotos produzem leituras de temperatura da água e podem perder
+No cenário A, sensores remotos produzem leituras de temperatura da água e podem perder
 temporariamente a conexão. O sistema distribui essas leituras aos aplicativos
 inscritos nos tópicos correspondentes. O objetivo é preservar as publicações
 aceitas pelo broker e retomar entregas ainda não confirmadas após reconexões.
+Como o cenário admite mais latência e prioriza a confiabilidade das leituras,
+o broker persiste a publicação antes de confirmá-la, e o sensor mantém uma
+fila para atravessar interrupções temporárias.
 
-Clara implementou o protocolo binário, a biblioteca cliente, os exemplos e o
+Maria Clara implementou o protocolo binário, a biblioteca cliente, os exemplos e o
 avaliador de carga. Mariana implementou o broker TCP, o armazenamento SQLite,
 o controle de capacidade e as verificações de persistência e recuperação.
 
 ## Arquitetura e fluxo
 
-O projeto usa Python e somente sua biblioteca padrão. Há um único broker.
+O middleware executa com a biblioteca padrão do Python. Há um único broker.
 Os sensores usam `Publicador`; os aplicativos usam `Assinante`. Essas classes
 escondem a codificação dos quadros, a conexão TCP e as confirmações.
 
-O tópico precisa existir antes das inscrições e publicações. Cada cliente
+```mermaid
+flowchart LR
+    S["Sensor · Publicador"] -->|"PUBLICAR por TCP"| B["Broker"]
+    B -->|"ACK_PUBLICACAO"| S
+    B <-->|"Tópicos, inscrições e pendências"| D[("SQLite")]
+    B -->|"ENTREGAR por TCP"| P["Painel · Assinante"]
+    P -->|"ACK_ENTREGA"| B
+```
+
+Tópicos podem ser criados e excluídos com o broker em execução. O painel
+pode se inscrever e cancelar inscrições pela biblioteca cliente. O tópico
+precisa existir antes das inscrições e publicações. Cada cliente
 informa um `cliente_id`, que não pode estar em duas conexões simultâneas.
 As inscrições são persistentes e continuam cadastradas durante desconexões.
 Um novo inscrito não recebe publicações anteriores à sua inscrição.
@@ -108,60 +124,96 @@ ficam offline por muito tempo podem ocupar toda a capacidade; nesse caso,
 novas publicações aguardam. O limite controla o acúmulo de leituras, sem
 estabelecer cotas individuais ou expiração de inscrições.
 
-## Verificação e resultados disponíveis
+## Método de avaliação
 
-Os comandos reproduzíveis estão em [validação do broker](validacao_broker.md)
-e [avaliação da Clara](avaliacao.md). A validação de 21/11 executou 77 testes.
-Ela cobre os fluxos normais, deduplicação, falhas de gravação, ACKs individuais,
-reconexão, concorrência, limite de capacidade e limpeza de conexões.
-Um teste termina à força um processo separado após confirmar uma publicação
-e recupera a entrega usando o mesmo arquivo de banco.
+A campanha de 02/12/2026 reuniu 45 execuções, com três repetições independentes
+para cada uma das 15 configurações. Os clientes e o broker usaram TCP local
+e cada repetição teve seu próprio banco SQLite. O ambiente registrado foi
+Windows 11, Python 3.13.4, processador Intel com 12 CPUs lógicas e 8 GiB de RAM.
+Os testes de sensores concorrentes e de assinantes ativos usaram janelas de
+10 segundos, após a preparação das conexões, com taxa configurada de uma
+leitura por segundo por sensor. As maiores configurações são ensaios de
+estresse. As janelas curtas deixam em aberto o comportamento durante
+horas de operação de campo.
 
-Os ensaios iniciais da Clara, executados em 20/11 no broker `1a4d74e`, estão
-preservados em `resultados/`. Foram seis cenários, uma execução de cada:
+A vazão divide o número de publicações com `ACK_PUBLICACAO` e resultado
+`OK` pelo tempo da janela. A latência do ACK vai do envio da tentativa
+confirmada até a resposta. A latência de chegada vai do primeiro envio
+até a primeira chegada no assinante. Uma publicação aceita pode gerar
+várias chegadas. Uma entrega confirmada no broker exige o registro do
+`ACK_ENTREGA` no SQLite.
 
-| Cenário | Publicações aceitas | Chegadas únicas | Mediana do ACK (ms) |
-| --- | ---: | ---: | ---: |
-| Básico | 20 | 20 | 6,71 |
-| Produtores | 60 | 60 | 31,71 |
-| Dois assinantes | 20 | 40 | 18,95 |
-| Consumidor lento | 20 | 40 | 13,81 |
-| Desconectado | 20 | 40 | 6,52 |
-| Rajadas | 60 | 60 | 25,57 |
+Nas figuras, cada círculo aberto mostra uma repetição. O losango
+identifica a repetição incompleta. A linha liga as medianas das três
+repetições por configuração. Na Figura 2, calcula-se primeiro a mediana
+das latências de chegada de cada repetição e depois a mediana desses
+três valores. As figuras usam os tamanhos de carga como categorias no
+eixo horizontal.
 
-As 40 chegadas de uma publicação para dois inscritos representam entregas
-distintas, sem indicar duplicação indevida. Todas as entregas esperadas foram
-observadas nesses ensaios. O cenário lento atrasa o consumo na aplicação,
-enquanto a biblioteca continua confirmando a recepção em RAM.
+Os [comandos de avaliação](avaliacao.md) permitem reproduzir os ensaios. Os
+[registros da campanha arquivados no Git](https://github.com/euclaraalmeida/middleware-pubsub/blob/d6d61bda73533112f65698ea56bdfe10ff60253e/resultados/campanha-20261202-203857/consolidado.csv)
+preservam os resultados das execuções completas e incompletas. Das 45
+repetições, 44 terminaram sem erro de execução e uma atingiu o timeout de
+drenagem. Algumas rodadas também registraram falhas de comunicação e
+leituras sem ACK observado até o encerramento.
 
-A validação complementar do broker utiliza os mesmos seis cenários e acrescenta
-supressão do primeiro ACK, preenchimento de 10.000 vagas pela rede e reinício
-com banco cheio. Seus registros ficam separados em `resultados/broker/`, com
-um manifesto das fontes executadas. Esses ensaios verificam o comportamento;
-não constituem uma comparação estatística de desempenho. A rodada inicial
-da validação foi executada em paralelo com a suíte de testes, sem controle
-exclusivo da máquina.
+## Resultados
 
-Na execução complementar de 21/11, os seis cenários terminaram sem erros:
-20/20 chegadas no básico, 60/60 com produtores, 20/40 com dois assinantes,
-20/40 com consumidor lento, 20/40 com desconexão e 60/60 em rajadas. A notação
-é publicações aceitas/chegadas somadas dos destinatários. A perda do primeiro
-ACK gerou duas tentativas para uma publicação e uma única chegada.
-A saturação aceitou 10.000 leituras por TCP; a seguinte só recebeu ACK após
-uma confirmação liberar espaço. O reinício preservou 10.000 pendências.
-Os arquivos estão em
-[`validacao-a23a3486314543788dbccde792daff5d`](../resultados/broker/validacao-a23a3486314543788dbccde792daff5d/).
+### Sensores concorrentes
 
-Em 27/11, o commit `79ee016` acrescentou dois
-[testes do sensor](../testes/test_sensor_agua.py). Um verifica coleta
-durante a espera de ACK, fila cheia, liberação de vaga e encerramento.
-O outro acumula leituras com o broker desligado e confirma, após o retorno
-do broker real, que os UUIDs chegam na ordem original. A suíte desse
-ajuste terminou com 79 testes aprovados. Esses testes funcionais são
-posteriores aos ensaios de desempenho descritos acima.
+![Vazão de publicações aceitas por número de sensores](../resultados/campanha-20261202-203857/graficos/01_sensores_vazao.png)
 
-As repetições com cargas variadas, os gráficos e a interpretação quantitativa
-de Clara ainda precisam ser incorporados antes da entrega final do relatório.
+*Figura 1. Publicações aceitas por segundo durante a janela de 10 segundos.*
+
+A vazão mediana subiu de 1,00 publicação aceita/s com um sensor para 47,50
+com 50, 76,59 com 100, 85,59 com 250 e 96,98 com 500. Dobrar de 250 para
+500 sensores acrescentou cerca de 11,4 publicações aceitas/s nesta máquina.
+No mesmo intervalo, a mediana da latência de ACK subiu de 250,68 para
+411,24 ms. Os logs registraram `database is locked` nas cargas a partir
+de 50 sensores. Isso evidencia contenção nas escritas nessas execuções.
+O ensaio não separa seu efeito dos custos de agendamento e comunicação.
+
+### Assinantes ativos
+
+![Latência de chegada por número de assinantes](../resultados/campanha-20261202-203857/graficos/03_assinantes_latencia.png)
+
+*Figura 2. Latência de chegada em milissegundos, com dez sensores ativos.*
+
+Com dez sensores, a mediana da latência de chegada foi de 110,61 ms com um
+assinante, 173,68 ms com dez, 241,54 ms com 25 e 249,78 ms com 50. Uma
+publicação pode gerar uma entrega por assinante. A segunda repetição com
+50 assinantes forneceu amostras de latência durante a janela e terminou
+com timeout na drenagem, deixando 1.954 entregas pendentes no SQLite.
+O ponto destacado preserva a medição dessa repetição e indica seu
+encerramento incompleto.
+
+### Capacidade e recuperação
+
+Com um assinante offline, as três capacidades testadas ficaram cheias e
+a publicação extra aguardou a liberação de uma vaga. Após o início da
+reconexão, os tempos medianos para zerar as entregas pendentes foram
+2,56 s, 15,71 s e 31,86 s nas capacidades de 100, 500 e 1.000 leituras.
+
+Na interrupção real do broker, as combinações de 10 leituras/s e 5 s,
+25 leituras/s e 15 s, e 50 leituras/s e 30 s acumularam medianas de 49,
+327 e 977 leituras no retorno. O último ACK desse grupo chegou, em
+mediana, após 1,68 s, 13,49 s e 31,34 s, respectivamente. Todos os UUIDs
+acumulados no retorno receberam ACK e chegaram ao assinante nas nove
+repetições. Na configuração mais alta, a fila RAM atingiu 1.000 e a coleta
+aguardou espaço. Como taxa e duração mudaram juntas, os resultados medem
+o efeito combinado.
+
+### Verificação funcional
+
+A [validação histórica do broker](validacao_broker.md) confirma que o
+sistema aceita até 10.000 leituras pendentes por TCP, retoma após a liberação
+de uma vaga e preserva pendências no reinício com o mesmo SQLite. A perda
+controlada do primeiro ACK provocou uma retransmissão do mesmo UUID e
+uma única chegada. Depois dessa validação, o ajuste do sensor acrescentou
+dois testes de fila cheia, espera de ACK e recuperação após indisponibilidade.
+Com o [teste de ponta a ponta](../testes/test_fluxo_sensor_e2e.py), a
+suíte executada chegou a 80 testes aprovados, em uma execução separada
+da campanha de desempenho.
 
 ## Garantias e limitações
 
@@ -186,7 +238,8 @@ RAM e o conjunto de UUIDs do assinante. Não equivale a um limite total de disco
 ou memória. O protocolo identifica clientes, mas não oferece autenticação
 ou criptografia. A avaliação considera uma rede local de testes.
 
-Há um único broker, sem replicação. O serviço fica indisponível durante sua
+Há um único broker, sem replicação. A biblioteca se reconecta ao mesmo
+endereço e não alterna entre instâncias automaticamente. O serviço fica indisponível durante sua
 queda e retoma pendências ao voltar com o mesmo banco. Os testes não simulam
 falha física do disco ou queda de energia. O projeto prioriza uma implementação
 simples e verificável, mantendo explícitas essas limitações.
@@ -198,7 +251,9 @@ de confirmar e recupera entregas pendentes. Os identificadores permitem
 repetir tentativas sem criar novas publicações. A capacidade global aplica
 espera quando um inscrito impede a conclusão de muitas leituras.
 
-Para a entrega acadêmica, faltam consolidar os gráficos e a análise de cargas
-repetidas, revisar este texto em conjunto e identificar a revisão final no
-Git. O [andamento do cronograma](cronograma.md) separa essas pendências por
-responsabilidade.
+A campanha demonstrou recuperação das leituras acumuladas sob as falhas
+testadas. Sob maior concorrência, a vazão cresceu menos que a carga oferecida,
+e a latência aumentou. Os dados descrevem o comportamento nessa máquina.
+Eles não estabelecem uma capacidade universal nem isolam o efeito de um
+sensor com conexão lenta sobre os demais. O cenário histórico de consumidor
+lento mede atraso no consumo da aplicação, que é uma condição diferente.

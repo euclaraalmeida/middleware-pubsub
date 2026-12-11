@@ -66,7 +66,7 @@ verificações passarem. Os bancos temporários são removidos ao final.
 ## Registro de 21/11/2026
 
 A execução `validacao-a23a3486314543788dbccde792daff5d`, em
-[`resultados/broker`](../resultados/broker/validacao-a23a3486314543788dbccde792daff5d/),
+[registros arquivados no Git](https://github.com/euclaraalmeida/middleware-pubsub/tree/d6d61bda73533112f65698ea56bdfe10ff60253e/resultados/broker/validacao-a23a3486314543788dbccde792daff5d),
 terminou com as sete execuções do avaliador sem erros ou entregas faltantes.
 A perda de ACK produziu uma retransmissão e uma única chegada. A saturação
 preencheu as 10.000 vagas por TCP, aguardou sem ACK e aceitou uma leitura

@@ -135,54 +135,20 @@ das cinco leituras. Na queda curta, as quatro leituras pendentes na volta
 receberam ACK e chegaram ao painel. Todos os ensaios terminaram com zero
 pendências persistidas e zero duplicatas consumidas.
 
-Esses ensaios verificam a coleta e a recuperação. A campanha com as
-configurações maiores e três repetições por configuração ainda deve ser
-executada.
+Esses ensaios iniciais verificaram a coleta e a recuperação. A campanha
+posterior executou as 15 configurações com três repetições cada.
 
-## Histórico
+## Dados da campanha apresentada
 
-Os CSVs antigos permanecem em seus diretórios originais. O
-[verificador de compatibilidade](validacao_broker.md) usa o módulo
-`exemplos.avaliar_historico` para reproduzir a validação anterior, sem
-misturar essas execuções com a campanha acima.
+Os resultados e os dois gráficos estão no [relatório](relatorio.md).
+Os CSVs e os logs originais ficam disponíveis no
+[histórico da campanha no Git](https://github.com/euclaraalmeida/middleware-pubsub/tree/d6d61bda73533112f65698ea56bdfe10ff60253e/resultados/campanha-20261202-203857). Para
+reproduzir os gráficos, salve o CSV consolidado desse histórico em uma
+pasta e informe essa pasta ao gerador. A geração das figuras usa Matplotlib.
 
-## Ensaios executados em 20/11/2026
+```powershell
+python -m exemplos.gerar_graficos CAMINHO_DA_PASTA
+```
 
-Os seis comandos foram executados uma vez em TCP local, com banco
-temporário, broker do commit `1a4d74e` e o avaliador desta etapa. Os
-18 CSVs estão em [resultados](../resultados/). Cada resumo registra a
-porta usada e o ambiente de execução.
-
-| Cenário | Publicações aceitas | Chegadas únicas | Mediana do ACK (ms) | Mediana da chegada por assinante (ms) |
-| --- | ---: | ---: | ---: | --- |
-| Básico | 20 | 20 | 6,71 | 14,42 |
-| Produtores | 60 | 60 | 31,71 | 69,44 |
-| Dois assinantes | 20 | 40 | 18,95 | 38,41 / 50,01 |
-| Lento | 20 | 40 | 13,81 | 31,01 / 36,06 |
-| Desconectado | 20 | 40 | 6,52 | 16,97 / 244,77 |
-| Rajadas | 60 | 60 | 25,57 | 46,94 |
-
-As execuções terminaram com todas as entregas esperadas observadas e
-sem pendências de consumo ou de saída. A fila de saída chegou a 30 no
-cenário de rajadas. No cenário lento, o pico inferido da fila de entrada
-foi 13 no consumidor lento e 1 no ativo. O assinante que voltou recebeu
-as 16 leituras enviadas antes do evento de retorno. Nenhum ensaio registrou
-retransmissão ou reentrega. Esses ensaios curtos verificam a coleta e o
-fluxo local. Comparações de desempenho exigem repetições com os mesmos
-parâmetros e condições de execução.
-
-## Validações complementares e próximas medições
-
-A [validação complementar de 21/11](validacao_broker.md) repetiu os seis
-cenários com o broker atualizado. Também verificou a saturação em 10.000
-leituras por TCP e a perda controlada do primeiro ACK de publicação.
-`python -m broker.estado --banco dados/avaliacao.db` consulta as pendências
-persistidas no banco, enquanto os CSVs do avaliador registram filas dos
-clientes e entregas esperadas ainda não observadas.
-
-O cenário de desconexão do avaliador desliga temporariamente um assinante.
-A coleta do sensor durante uma queda do broker foi testada separadamente
-em [testes/test_sensor_agua.py](../testes/test_sensor_agua.py). Os CSVs
-históricos correspondem às versões executadas em 20 e 21/11. Para avaliar
-o desempenho da versão atual, repita os ensaios em condições comparáveis
-e registre a revisão e o ambiente de cada execução.
+A [validação do broker](validacao_broker.md) documenta os ensaios
+complementares de saturação e perda controlada de ACK.
